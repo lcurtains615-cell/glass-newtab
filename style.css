@@ -1,0 +1,255 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.13);
+  --glass-bg-strong: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --text: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.72);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- 背景 ---------- */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  background: url("wallpaper.png") center center / cover no-repeat;
+  transform: scale(1.02); /* 避免毛玻璃边缘透出白边 */
+}
+.wallpaper-shade {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.34) 100%);
+}
+
+/* ---------- 毛玻璃通用 ---------- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- 布局 ---------- */
+.center {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+.search-area { width: min(680px, 92vw); position: relative; }
+
+/* ---------- 搜索栏 ---------- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 14px;
+  border-radius: 999px; /* 胶囊形全圆角 */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-bar:focus-within {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* 搜索引擎选择 */
+.engine { position: relative; }
+.engine-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.engine-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.engine-btn .letter {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: #0f6cbd;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.engine-btn .chevron { opacity: 0.8; }
+
+.engine-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 190px;
+  border-radius: 14px;
+  padding: 6px;
+  z-index: 20;
+}
+.engine-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+.engine-item:hover { background: rgba(255, 255, 255, 0.14); }
+.engine-item.active { background: rgba(255, 255, 255, 0.18); }
+.engine-item .letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  flex: none;
+}
+.engine-item .check { margin-left: auto; opacity: 0; }
+.engine-item.active .check { opacity: 1; }
+
+.divider { width: 1px; height: 26px; background: rgba(255, 255, 255, 0.25); margin: 0 8px 0 4px; }
+
+#searchInput {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  padding: 0 4px;
+  min-width: 0;
+}
+#searchInput::placeholder { color: var(--text-dim); }
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.search-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------- 联想词 ---------- */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  border-radius: var(--radius);
+  padding: 6px;
+  max-height: 330px;
+  overflow-y: auto;
+  z-index: 15;
+}
+.suggestions::-webkit-scrollbar { width: 8px; }
+.suggestions::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 4px; }
+.sugg-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  color: var(--text);
+}
+.sugg-item .s-icon { flex: none; opacity: 0.65; }
+.sugg-item.active, .sugg-item:hover { background: var(--glass-bg-strong); }
+
+/* ---------- 设置按钮 ---------- */
+.settings-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+.settings-btn:hover { transform: rotate(35deg); background: var(--glass-bg-strong); }
+
+/* ---------- 弹窗 ---------- */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal {
+  width: min(440px, 90vw);
+  border-radius: 18px;
+  padding: 24px;
+}
+.modal h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.modal p { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; margin-bottom: 18px; }
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn:hover { background: var(--glass-bg-strong); }
+.btn-primary { background: rgba(76, 154, 255, 0.35); border-color: rgba(76, 154, 255, 0.6); }
+.btn-primary:hover { background: rgba(76, 154, 255, 0.5); }
+
+@media (max-width: 480px) {
+  .search-bar { height: 54px; }
+  #searchInput { font-size: 15px; }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新标签页</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wallpaper" id="wallpaper"></div>
+  <div class="wallpaper-shade"></div>
+
+  <main class="center">
+    <div class="search-area">
+      <div class="search-bar glass" id="searchBar">
+        <div class="engine">
+          <button class="engine-btn" id="engineBtn" title="选择搜索引擎">
+            <span class="letter" id="engineLetter">B</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="engine-menu glass" id="engineMenu" hidden></div>
+        </div>
+        <div class="divider"></div>
+        <input id="searchInput" type="text" placeholder="输入关键词，回车搜索" autocomplete="off" spellcheck="false" aria-label="搜索" />
+        <button class="search-btn" id="searchBtn" title="搜索">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </button>
+      </div>
+      <div class="suggestions glass" id="suggestions" hidden></div>
+    </div>
+  </main>
+
+  <button class="settings-btn glass" id="settingsBtn" title="更换壁纸">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal glass" role="dialog" aria-modal="true">
+      <h2>更换壁纸</h2>
+      <p>默认使用你当前的 Windows 桌面壁纸。也可以选择一张本地图片作为新标签页背景，或恢复为默认壁纸。</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="uploadBtn">选择本地图片</button>
+        <button class="btn" id="resetWallBtn">恢复默认壁纸</button>
+        <button class="btn" id="closeModalBtn">关闭</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" hidden />
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
